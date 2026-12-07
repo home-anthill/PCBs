@@ -82,19 +82,11 @@
           ""
         ],
         [
-          "silk_over_copper|143099047|107602295|b0a96c95-4157-4cb9-8563-2d0e68d65876|6846550a-15d2-42e6-a06a-2520430de9d3",
-          ""
-        ],
-        [
           "silk_over_copper|144485000|105817500|4b968135-224a-4b58-a895-fcdb1aa7b720|6846550a-15d2-42e6-a06a-2520430de9d3",
           ""
         ],
         [
           "silk_over_copper|145055000|106309564|c1ee9ac5-5cf9-409c-b5ff-423fe01818b9|6846550a-15d2-42e6-a06a-2520430de9d3",
-          ""
-        ],
-        [
-          "silk_over_copper|146297295|108493809|5dfb1123-3759-4638-ad18-d7c5930b8139|6846550a-15d2-42e6-a06a-2520430de9d3",
           ""
         ],
         [
@@ -291,7 +283,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "v1.0"
+      "sch_revision": "v1.1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -690,7 +682,7 @@
   "pcbnew": {
     "last_paths": {
       "idf": "",
-      "netlist": "",
+      "netlist": "./",
       "plot": "production/gerber/",
       "specctra_dsn": "",
       "step": "",

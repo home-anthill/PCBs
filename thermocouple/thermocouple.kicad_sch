@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "thermocouple MCP9601")
-		(date "2026-09-09")
-		(rev "v1.0")
+		(date "2026-12-06")
+		(rev "v1.1")
 		(company "Stefano Cappa")
 	)
 	(lib_symbols
@@ -1839,6 +1839,31 @@
 		)
 		(uuid "3e9faa8e-4be6-4cc4-abd2-265a8f526817")
 	)
+	(text "4 x ESD321DYAR should be added\nas suggested in Figure 6-12"
+		(exclude_from_sim no)
+		(at 294.64 153.67 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(thickness 0.254)
+				(bold yes)
+			)
+		)
+		(uuid "594e14c9-00d1-4628-9a45-cff5a63a77a4")
+	)
+	(text "Based on circuit in\nFIGURE 6-12 at page 48\nof the official MCP9601\ndatasheet"
+		(exclude_from_sim no)
+		(at 294.64 135.89 0)
+		(effects
+			(font
+				(size 3 3)
+				(thickness 0.6)
+				(bold yes)
+				(color 255 0 0 1)
+			)
+		)
+		(uuid "63fbbcfa-656f-402e-8ab4-f1c040edc87d")
+	)
 	(text "BOARD HEADER"
 		(exclude_from_sim no)
 		(at 114.3 146.05 0)
@@ -1856,10 +1881,10 @@
 		(uuid "105d1df2-c4e1-4a54-a203-0638e05173bb")
 	)
 	(junction
-		(at 160.02 175.26)
+		(at 184.15 130.81)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "13432f1e-c2f4-436f-827f-6e98555ec17c")
+		(uuid "7bb2f269-82e0-446c-9ca3-f97d32658cd1")
 	)
 	(junction
 		(at 196.85 182.88)
@@ -1886,12 +1911,6 @@
 		(uuid "a5934ff0-1bff-4656-b099-a816238b9f21")
 	)
 	(junction
-		(at 160.02 182.88)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a9c4ab68-4ea8-4c87-8e6a-567989309cd5")
-	)
-	(junction
 		(at 203.2 182.88)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1902,6 +1921,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ee405b49-9171-494d-a7f5-e0ab7bf54aaf")
+	)
+	(junction
+		(at 184.15 138.43)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f2bd04ac-0507-428b-bec9-90dfca346e08")
 	)
 	(junction
 		(at 226.06 175.26)
@@ -1935,23 +1960,13 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 135.89) (xy 160.02 175.26)
+			(xy 160.02 138.43) (xy 160.02 175.26)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "01af6ed6-01f9-4873-8c98-5e2a25c00fd5")
-	)
-	(wire
-		(pts
-			(xy 210.82 135.89) (xy 160.02 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "01fb25e5-95ab-4499-a857-84118ed96d02")
 	)
 	(wire
 		(pts
@@ -2065,6 +2080,16 @@
 	)
 	(wire
 		(pts
+			(xy 210.82 130.81) (xy 210.82 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e5fe444-6aeb-48f6-85d3-9f3caea7d8a5")
+	)
+	(wire
+		(pts
 			(xy 203.2 194.31) (xy 203.2 193.04)
 		)
 		(stroke
@@ -2085,7 +2110,7 @@
 	)
 	(wire
 		(pts
-			(xy 184.15 148.59) (xy 184.15 105.41)
+			(xy 191.77 148.59) (xy 191.77 105.41)
 		)
 		(stroke
 			(width 0)
@@ -2105,13 +2130,23 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 133.35) (xy 210.82 133.35)
+			(xy 156.21 130.81) (xy 210.82 130.81)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "64fd7a76-37ed-481c-a07a-a67deae0a54a")
+	)
+	(wire
+		(pts
+			(xy 160.02 138.43) (xy 210.82 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6fc3a7c9-2400-4017-88bc-af10ad415f25")
 	)
 	(wire
 		(pts
@@ -2135,7 +2170,7 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 182.88) (xy 175.26 182.88)
+			(xy 156.21 182.88) (xy 175.26 182.88)
 		)
 		(stroke
 			(width 0)
@@ -2182,6 +2217,16 @@
 			(type default)
 		)
 		(uuid "8a8b71c3-c0d7-4c09-bb4f-38b619b233f3")
+	)
+	(wire
+		(pts
+			(xy 210.82 138.43) (xy 210.82 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91a9ae13-e841-495c-b24c-0344ec747318")
 	)
 	(wire
 		(pts
@@ -2275,7 +2320,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 133.35) (xy 156.21 182.88)
+			(xy 156.21 130.81) (xy 156.21 182.88)
 		)
 		(stroke
 			(width 0)
@@ -2405,16 +2450,6 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 182.88) (xy 160.02 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "face7da4-3897-4a77-924d-733bbe0fe127")
-	)
-	(wire
-		(pts
 			(xy 223.52 156.21) (xy 223.52 153.67)
 		)
 		(stroke
@@ -2435,7 +2470,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 148.59) (xy 184.15 148.59)
+			(xy 210.82 148.59) (xy 191.77 148.59)
 		)
 		(stroke
 			(width 0)
@@ -3126,7 +3161,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2 M, ±1%"
+		(property "Value" "2.2 M, ±1%"
 			(at 205.74 171.4499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3159,7 +3194,7 @@
 				)
 			)
 		)
-		(property "Description" "2 MΩ, ±1%, 0,1 W"
+		(property "Description" "2.2 MΩ, ±1%, 0,1 W"
 			(at 203.2 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -3192,7 +3227,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-072ML"
+		(property "MPN" "AC0603FR-072M2L"
 			(at 203.2 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -3203,7 +3238,7 @@
 				)
 			)
 		)
-		(property "Digi-Key Part Number" "311-2.00MHRCT-ND"
+		(property "Digi-Key Part Number" "YAG5329CT-ND"
 			(at 203.2 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -3214,7 +3249,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "603-RC0603FR-072ML"
+		(property "Mouser Part Number" "603-AC0603FR-072M2L"
 			(at 203.2 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -3225,7 +3260,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C114615"
+		(property "LCSC Part #" "C227782"
 			(at 203.2 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -4631,7 +4666,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 160.02 179.07 0)
+		(at 184.15 134.62 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -4642,7 +4677,7 @@
 		(dnp no)
 		(uuid "a8dfeb8a-0670-4c09-a7b6-dddac1cc8bd2")
 		(property "Reference" "C3"
-			(at 154.94 177.8 0)
+			(at 181.61 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4653,7 +4688,7 @@
 			)
 		)
 		(property "Value" "100 nF, 50 V, X7R"
-			(at 154.94 180.34 0)
+			(at 181.61 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4664,7 +4699,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 159.0548 182.88 0)
+			(at 183.1848 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4675,7 +4710,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1002_X7R_SMD"
-			(at 160.02 179.07 0)
+			(at 184.15 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4686,7 +4721,7 @@
 			)
 		)
 		(property "Description" "CAP CER 100 nF 50V X7R 0603"
-			(at 160.02 179.07 0)
+			(at 184.15 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4697,7 +4732,7 @@
 			)
 		)
 		(property "Type" "SMT"
-			(at 160.02 179.07 0)
+			(at 184.15 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4708,7 +4743,7 @@
 			)
 		)
 		(property "Manufacturer" "KEMET"
-			(at 160.02 179.07 0)
+			(at 184.15 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4719,7 +4754,7 @@
 			)
 		)
 		(property "MPN" "C0603C104K5RACTU"
-			(at 160.02 179.07 0)
+			(at 184.15 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4730,7 +4765,7 @@
 			)
 		)
 		(property "Digi-Key Part Number" "399-C0603C104K5RACTUCT-ND"
-			(at 160.02 179.07 0)
+			(at 184.15 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4741,7 +4776,7 @@
 			)
 		)
 		(property "Mouser Part Number" "80-C0603C104K5R"
-			(at 160.02 179.07 0)
+			(at 184.15 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4752,7 +4787,7 @@
 			)
 		)
 		(property "LCSC Part #" "C127833"
-			(at 160.02 179.07 0)
+			(at 184.15 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4763,7 +4798,7 @@
 			)
 		)
 		(property "Assembly Notes" ""
-			(at 160.02 179.07 0)
+			(at 184.15 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4774,7 +4809,7 @@
 			)
 		)
 		(property "PCBWay Part Number" ""
-			(at 160.02 179.07 0)
+			(at 184.15 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5619,7 +5654,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x02"
+		(property "Value" "OSTVN02A150"
 			(at 274.32 177.8001 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5630,7 +5665,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal"
+		(property "Footprint" "custom:CONN_OSTVN02A150_OST"
 			(at 271.78 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -5652,7 +5687,7 @@
 				)
 			)
 		)
-		(property "Description" "1725656 — MPT 0,5/ 2-2,54"
+		(property "Description" "TERM BLK 2P SIDE ENT 2.54MM PCB"
 			(at 271.78 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -5674,7 +5709,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Phoenix Contact"
+		(property "Manufacturer" "On Shore Technology Inc."
 			(at 271.78 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -5685,7 +5720,7 @@
 				)
 			)
 		)
-		(property "MPN" "1725656"
+		(property "MPN" "OSTVN02A150"
 			(at 271.78 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -5696,7 +5731,7 @@
 				)
 			)
 		)
-		(property "Digi-Key Part Number" "277-1273-ND"
+		(property "Digi-Key Part Number" "ED10561-ND"
 			(at 271.78 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -5707,7 +5742,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "651-1725656"
+		(property "Mouser Part Number" ""
 			(at 271.78 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -5718,7 +5753,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C3029316"
+		(property "LCSC Part #" ""
 			(at 271.78 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -6057,7 +6092,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 184.15 105.41 0)
+		(at 191.77 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6068,7 +6103,7 @@
 		(fields_autoplaced yes)
 		(uuid "edae3b29-f8e6-4d7f-8878-f85931a62ad4")
 		(property "Reference" "#PWR05"
-			(at 184.15 109.22 0)
+			(at 191.77 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6079,7 +6114,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 184.15 101.092 0)
+			(at 191.77 101.092 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6089,7 +6124,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 184.15 105.41 0)
+			(at 191.77 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6100,7 +6135,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 184.15 105.41 0)
+			(at 191.77 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6111,7 +6146,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 184.15 105.41 0)
+			(at 191.77 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

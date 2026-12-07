@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "water-level")
-		(date "2026-10-06")
-		(rev "v1.0")
+		(date "2026-12-02")
+		(rev "v1.1")
 		(company "Stefano Cappa")
 	)
 	(lib_symbols
@@ -1555,6 +1555,16 @@
 		)
 		(uuid "e35b59f2-231e-45aa-b3a5-a87db70ab94a")
 	)
+	(text "Probe (https://www.dfrobot.com/product-2109.html) cable connections:\nJ2.1: brown, +5 V\nJ2.2: blue, GND\nJ3.1: black, IO1 connect to GND\nJ3.2: yellow, IO2"
+		(exclude_from_sim no)
+		(at 273.05 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "f31a701f-d209-42b0-9351-e03f409d1e85")
+	)
 	(junction
 		(at 168.91 140.97)
 		(diameter 0)
@@ -2335,7 +2345,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1725656"
+		(property "Value" "OSTVN02A150"
 			(at 278.13 124.4599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2346,7 +2356,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal"
+		(property "Footprint" "water-level_footprints_lib:CONN_OSTVN02A150_OST"
 			(at 275.59 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -2390,7 +2400,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Phoenix Contact"
+		(property "Manufacturer" "On Shore Technology Inc."
 			(at 275.59 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -2401,7 +2411,7 @@
 				)
 			)
 		)
-		(property "MPN" "1725656"
+		(property "MPN" "OSTVN02A150"
 			(at 275.59 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -2412,7 +2422,7 @@
 				)
 			)
 		)
-		(property "Digi-Key Part Number" "277-1273-ND"
+		(property "Digi-Key Part Number" "ED10561-ND"
 			(at 275.59 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -2423,7 +2433,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "651-1725656"
+		(property "Mouser Part Number" ""
 			(at 275.59 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -2434,7 +2444,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C3029316"
+		(property "LCSC Part #" ""
 			(at 275.59 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -2804,7 +2814,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1725656"
+		(property "Value" "OSTVN02A150"
 			(at 278.13 132.0799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2815,7 +2825,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal"
+		(property "Footprint" "water-level_footprints_lib:CONN_OSTVN02A150_OST"
 			(at 275.59 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -2859,7 +2869,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Phoenix Contact"
+		(property "Manufacturer" "On Shore Technology Inc."
 			(at 275.59 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -2870,7 +2880,7 @@
 				)
 			)
 		)
-		(property "MPN" "1725656"
+		(property "MPN" "OSTVN02A150"
 			(at 275.59 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -2881,7 +2891,7 @@
 				)
 			)
 		)
-		(property "Digi-Key Part Number" "277-1273-ND"
+		(property "Digi-Key Part Number" "ED10561-ND"
 			(at 275.59 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -2892,7 +2902,7 @@
 				)
 			)
 		)
-		(property "Mouser Part Number" "651-1725656"
+		(property "Mouser Part Number" ""
 			(at 275.59 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -2903,7 +2913,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C3029316"
+		(property "LCSC Part #" ""
 			(at 275.59 129.54 0)
 			(hide yes)
 			(show_name no)

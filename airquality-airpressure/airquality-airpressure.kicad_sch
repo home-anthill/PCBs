@@ -2092,7 +2092,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://sensirion.com/media/documents/E0F04247/631EF271/CD_DS_SCD40_SCD41_Datasheet_D1.pdf"
+		(property "Datasheet" "https://sensirion.com/media/documents/48C4B7FB/67FE0194/CD_DS_SCD4x_Datasheet_D1.pdf"
 			(at 148.59 76.2 0)
 			(hide yes)
 			(show_name no)

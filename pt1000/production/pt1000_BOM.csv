@@ -1,0 +1,8 @@
+"#","Reference","Qty","Value","Manufacturer","MPN","Type","Footprint","Digi-Key Part Number","Mouser Part Number","LCSC Part #","Assembly Notes"
+"1","C1","1","100 nF, 50 V, X7R","KEMET","C0603C104K5RACTU","SMT","Capacitor_SMD:C_0603_1608Metric","399-C0603C104K5RACTUCT-ND","80-C0603C104K5R","C127833",""
+"2","C2","1","1 uF 10V X5R 0603","Murata Electronics","GRM188R61A105KA61D","SMT","Capacitor_SMD:C_0603_1608Metric","490-1543-1-ND","81-GRM39R105K10","C86012",""
+"3","J1","1","PRPC004SAAN-RC","Sullins Connector Solutions","PRPC004SAAN-RC","THT","Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical","35-PRPC004SAAN-RC-ND","","C3330291","Male 1x4 2.54 mm header, mount on bottom side, mating pins facing downward"
+"4","J2,J3","2","OSTVN02A150","On Shore Technology Inc.","OSTVN02A150","THT","custom:CONN_OSTVN02A150_OST","ED10561-ND","","",""
+"5","R3,R4","2","15K","Yageo","RT0603BRD0715KL","SMT","Resistor_SMD:R_0603_1608Metric","YAG1538CT-ND","","",""
+"6","R5,R6","2","4.7K ±0,1%","Sumusu","RG1608P-472-B-T5","SMT","Resistor_SMD:R_0603_1608Metric","RG16P4.7KBCT-ND","","",""
+"7","U1","1","MCP3424-E/SL","Microchip","MCP3424-E/SL","SMT","Package_SO:SOIC-14_3.9x8.7mm_P1.27mm","MCP3424-E/SL-ND","","",""

@@ -63,7 +63,7 @@
     "ssh_key": ""
   },
   "meta": {
-    "filename": "co2-airpressure.kicad_prl",
+    "filename": "airquality-airpressure.kicad_prl",
     "version": 5
   },
   "net_inspector_panel": {

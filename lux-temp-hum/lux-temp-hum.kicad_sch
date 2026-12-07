@@ -1963,7 +1963,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8942/Chip_Multilayer_CAT2021_MLCC.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/281/1/GRM188R61A105KA61_01A-1985755.pdf"
 			(at 161.29 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -2200,7 +2200,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://ams.com/documents/20143/9331680/TSL2591_DS000338_7-00.pdf"
+		(property "Datasheet" "https://look.ams-osram.com/m/c901de8e97608f8/original/TSL2591-DS000338.pdf"
 			(at 146.05 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -2716,7 +2716,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://sensirion.com/media/documents/33FD6951/624C4357/Datasheet_SHT4x.pdf"
+		(property "Datasheet" "https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf"
 			(at 148.59 121.92 0)
 			(hide yes)
 			(show_name no)

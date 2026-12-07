@@ -1,0 +1,5 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "TPS22918DBVR") (type "KiCad") (uri "${KIPRJMOD}/libraries/TPS22918DBVR.kicad_sym") (options "") (descr ""))
+	(lib (name "infineon_ BGT60LTR11AIPE6327XUMA2") (type "KiCad") (uri "${KIPRJMOD}/libraries/infineon_ BGT60LTR11AIPE6327XUMA2.kicad_sym") (options "") (descr ""))
+)
