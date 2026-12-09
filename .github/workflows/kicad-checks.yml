@@ -1,0 +1,109 @@
+name: KiCad ERC and DRC
+
+on:
+  push:
+    paths-ignore:
+      - '**.md'
+      - '**.MD'
+    branches:
+      - "master"
+      - "develop"
+      - "ft**"
+    # Publish semver tags as releases.
+    tags: [ 'v*.*.*' ]
+  pull_request:
+    branches:
+      - "master"
+      - "develop"
+  # To run the workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Give this workflow token only read access to repository contents
+# unless a job explicitly asks for more
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ERC and DRC
+    runs-on: ubuntu-latest
+    container: kicad/kicad:10.0-full
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Fetch Espressif symbol and footprint libraries
+        uses: actions/checkout@v7
+        with:
+          repository: espressif/kicad-libraries
+          ref: '4.0.0'
+          path: .kicad-ci/espressif
+          sparse-checkout: |
+            footprints
+            symbols
+          persist-credentials: false
+
+      - name: Run ERC and DRC
+        shell: bash
+        run: |
+          # The schematic and board filenames must match the folder name.
+          project_folders=(
+            airquality-airpressure
+            ha
+            ir
+            lux-temp-hum
+            motion
+            ph
+            pt1000
+            thermocouple
+            water-level
+          )
+
+          kicad-cli version
+
+          # Install the standard library tables for the fresh KiCad profile.
+          config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/kicad/10.0"
+          mkdir -p "$config_dir"
+          cp /usr/share/kicad/template/{sym-lib-table,fp-lib-table} "$config_dir/"
+
+          # Register the Espressif libraries under the name the project design uses.
+          espressif_dir="$PWD/.kicad-ci/espressif"
+          symbol_library="$espressif_dir/symbols/Espressif.kicad_sym"
+          footprint_library="$espressif_dir/footprints/Espressif.pretty"
+          sed -i "/^)/i\  (lib (name \"PCM_Espressif\")(type \"KiCad\")(uri \"$symbol_library\"))" \
+            "$config_dir/sym-lib-table"
+          sed -i "/^)/i\  (lib (name \"PCM_Espressif\")(type \"KiCad\")(uri \"$footprint_library\"))" \
+            "$config_dir/fp-lib-table"
+
+          # Keep running both checks for every project so CI can upload all reports.
+          report_dir="$PWD/kicad-reports"
+          check_options=(--severity-error --severity-warning --exit-code-violations)
+          failed=0
+          for folder in "${project_folders[@]}"; do
+            project="$folder/$folder"
+            mkdir -p "$report_dir/$folder"
+
+            echo "::group::$folder"
+            if ! kicad-cli sch erc "${check_options[@]}" \
+              --output "$report_dir/$project.erc.rpt" "$project.kicad_sch"; then
+              echo "::error::ERC failed for $project.kicad_sch"
+              failed=1
+            fi
+            if ! kicad-cli pcb drc "${check_options[@]}" \
+              --output "$report_dir/$project.drc.rpt" "$project.kicad_pcb"; then
+              echo "::error::DRC failed for $project.kicad_pcb"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+
+          exit "$failed"
+
+      - name: Upload ERC and DRC reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: kicad-reports
+          path: kicad-reports/
