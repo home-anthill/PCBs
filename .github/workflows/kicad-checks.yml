@@ -27,7 +27,6 @@ jobs:
   check:
     name: ERC and DRC
     runs-on: ubuntu-latest
-    container: kicad/kicad:10.0-full
     timeout-minutes: 30
 
     steps:
@@ -48,6 +47,13 @@ jobs:
       - name: Run ERC and DRC
         shell: bash
         run: |
+          # Run only KiCad in Docker and write reports as the runner user.
+          docker run --rm --interactive \
+            --user "$(id -u):$(id -g)" \
+            --env HOME=/tmp/kicad-home \
+            --mount "type=bind,source=$PWD,target=/workspace" \
+            --workdir /workspace \
+            --entrypoint bash kicad/kicad:10.0-full -e -o pipefail -s <<'KICAD_SCRIPT'
           # The schematic and board filenames must match the folder name.
           project_folders=(
             airquality-airpressure
@@ -100,6 +106,7 @@ jobs:
           done
 
           exit "$failed"
+          KICAD_SCRIPT
 
       - name: Upload ERC and DRC reports
         if: ${{ !cancelled() }}
