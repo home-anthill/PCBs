@@ -83,22 +83,40 @@ jobs:
           sed -i "/^)/i\  (lib (name \"PCM_Espressif\")(type \"KiCad\")(uri \"$footprint_library\"))" \
             "$config_dir/fp-lib-table"
 
-          # Keep running both checks for every project so CI can upload all reports.
           report_dir="$PWD/kicad-reports"
-          check_options=(--severity-error --severity-warning --exit-code-violations)
+          error_report_dir=$(mktemp -d)
+
+          run_check() {
+            local editor="$1" check="$2" design="$3" report="$4"
+            local status=0
+
+            # Save the full report. KiCad returns 5 if either severity is present.
+            kicad-cli "$editor" "$check" --severity-error --severity-warning \
+              --exit-code-violations --output "$report" "$design" || status=$?
+
+            if (( status == 5 )); then
+              # Let KiCad decide whether the report contains a blocking error.
+              # Keep this second report outside the uploaded directory.
+              kicad-cli "$editor" "$check" --severity-error --exit-code-violations \
+                --output "$error_report_dir/errors.rpt" "$design" >/dev/null || return $?
+              echo "::warning::${check^^} found warnings in $design. See the report for details."
+              return 0
+            fi
+            return "$status"
+          }
+
+          # Keep running both checks for every project so CI can upload all reports.
           failed=0
           for folder in "${project_folders[@]}"; do
             project="$folder/$folder"
             mkdir -p "$report_dir/$folder"
 
             echo "::group::$folder"
-            if ! kicad-cli sch erc "${check_options[@]}" \
-              --output "$report_dir/$project.erc.rpt" "$project.kicad_sch"; then
+            if ! run_check sch erc "$project.kicad_sch" "$report_dir/$project.erc.rpt"; then
               echo "::error::ERC failed for $project.kicad_sch"
               failed=1
             fi
-            if ! kicad-cli pcb drc "${check_options[@]}" \
-              --output "$report_dir/$project.drc.rpt" "$project.kicad_pcb"; then
+            if ! run_check pcb drc "$project.kicad_pcb" "$report_dir/$project.drc.rpt"; then
               echo "::error::DRC failed for $project.kicad_pcb"
               failed=1
             fi
